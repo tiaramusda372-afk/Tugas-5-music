@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Music Festival / Tugas 5</title>
+
+  <!-- EXTERNAL FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- BOOTSTRAP CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <!-- BOOTSTRAP ICONS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- EXTERNAL CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CURSOR GLOW -->
+  <div class="cursor-glow" id="cursor-glow"></div>
+
+  <!-- ============================================================
+       [MAIN-NAVBAR] NAVIGASI UTAMA
+       ============================================================ -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="main-navbar">
+    <div class="container">
+      <!-- [NAVBAR-BRAND] -->
+      <a class="navbar-brand-text" href="#hero-section">SOUND<span>WAVE</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+        <i class="bi bi-list" style="font-size:1.5rem; color:var(--accent);"></i>
+      </button>
+      <!-- [NAVBAR-LINKS] -->
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+          <li class="nav-item"><a class="nav-link nav-link-custom active" href="#hero-section">Home</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#about-section">About</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#artists-section">Artists</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#program-section">Program</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#tickets-section">Tickets</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#contact-section">Contact</a></li>
+          <li class="nav-item ms-lg-2">
+            <!-- [NAVBAR-CTA] -->
+            <a class="nav-link btn-nav-cta" href="#tickets-section">
+              <i class="bi bi-ticket-perforated me-1"></i> Get Tickets
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       [HERO-SECTION]
+       ============================================================ -->
+  <section id="hero-section">
+    <div class="hero-bg"></div><!-- [HERO-BG] -->
+    <div class="hero-particles" id="hero-particles"></div><!-- [HERO-PARTICLES] -->
+    <div class="container">
+      <div class="row align-items-center min-vh-100">
+
+        <!-- Kolom Kiri: Teks -->
+        <div class="col-lg-7 hero-content">
+          <!-- [HERO-BADGE] Ubah teks badge di sini -->
+          <div class="hero-badge"><i class="bi bi-music-note-beamed me-1"></i> Semarang · September 2026</div>
+
+          <!-- [HERO-TITLE] Ubah judul festival di sini -->
+          <h1 class="hero-title">
+            <span class="hero-title-line1">LEGENDARY</span>
+            <span class="hero-title-line2">MUSIC</span>
+            <span class="hero-title-line3">FESTIVAL</span>
+          </h1>
+
+          <!-- [HERO-META] Ubah info hari, artis, peserta di sini -->
+          <p class="hero-meta"><span>3 HARI</span> &nbsp;·&nbsp; <span>50+ ARTIS</span> &nbsp;·&nbsp; <span>5,000+ PESERTA</span></p>
+
+          <!-- [HERO-BUTTONS] -->
+          <div class="hero-buttons">
+            <a href="#tickets-section" class="btn-primary-custom"><i class="bi bi-ticket-perforated-fill"></i> Daftar Sekarang</a>
+            <a href="#video-section" class="btn-outline-custom"><i class="bi bi-play-circle"></i> Tonton Trailer</a>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Countdown -->
+        <div class="col-lg-5 hero-countdown">
+          <p class="hero-meta mb-3">Festival Dimulai Dalam:</p>
+          <!-- [HERO-COUNTDOWN] -->
+          <div class="countdown-wrapper">
+            <div class="countdown-item"><span class="countdown-number" id="cd-days">00</span><span class="countdown-label">Hari</span></div>
+            <div class="countdown-item"><span class="countdown-number" id="cd-hours">00</span><span class="countdown-label">Jam</span></div>
+            <div class="countdown-item"><span class="countdown-number" id="cd-minutes">00</span><span class="countdown-label">Menit</span></div>
+            <div class="countdown-item"><span class="countdown-number" id="cd-seconds">00</span><span class="countdown-label">Detik</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- [HERO-SCROLL-INDICATOR] -->
+    <div class="scroll-indicator"><span>SCROLL</span><div class="scroll-line"></div></div>
+  </section>
+
+  <!-- ============================================================
+       [ABOUT-SECTION]
+       ============================================================ -->
+  <section id="about-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <!-- Teks About -->
+        <div class="col-lg-6 reveal-left">
+          <div class="section-header">
+            <div class="section-tag">Tentang Kami</div>
+            <!-- [ABOUT-TITLE] -->
+            <h2 class="section-title">TENTANG <span>FESTIVAL</span></h2>
+            <div class="section-divider"></div>
+            <!-- [ABOUT-DESC] Ubah deskripsi di sini -->
+            <p class="section-desc">SoundWave Festival adalah perayaan musik terbesar di Asia Tenggara yang menghadirkan artis-artis legendaris dunia ke panggung Semarang. Selama 3 hari penuh, nikmati pengalaman musik yang tak terlupakan bersama puluhan ribu penikmat musik dari seluruh penjuru dunia.</p>
+            <p class="section-desc mt-3">Dari pop hingga hip-hop, EDM hingga indie rock — kami menghadirkan semua genre untuk semua jiwa yang mencintai musik.</p>
+          </div>
+          <div class="row g-3 mt-2">
+            <!-- [INFO-CARD-WHERE] Ubah lokasi di sini -->
+            <div class="col-sm-6 reveal delay-1">
+              <div class="info-card">
+                <div class="info-card-icon"><i class="bi bi-geo-alt-fill text-white"></i></div>
+                <p class="info-card-title">WHERE</p>
+                <p class="info-card-value">Kota Lama<br>Semarang, Indonesia</p>
+              </div>
+            </div>
+            <!-- [INFO-CARD-WHEN] Ubah tanggal di sini -->
+            <div class="col-sm-6 reveal delay-2">
+              <div class="info-card">
+                <div class="info-card-icon"><i class="bi bi-calendar-event-fill text-white"></i></div>
+                <p class="info-card-title">WHEN</p>
+                <p class="info-card-value">Jumat – Minggu<br>12 – 14 Agustus 2026</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistik -->
+        <div class="col-lg-6 reveal-right">
+          <div class="row g-0">
+            <!-- [STAT-FESTIVALS] -->
+            <div class="col-6 stat-card border-end border-bottom" style="border-color:rgba(198,42,136,0.2)!important;">
+              <span class="stat-number" data-target="65">65</span>
+              <span class="stat-label">Festival Selesai</span>
+            </div>
+            <!-- [STAT-ARTISTS] -->
+            <div class="col-6 stat-card border-bottom" style="border-color:rgba(198,42,136,0.2)!important;">
+              <span class="stat-number" data-target="38">38</span>
+              <span class="stat-label">Artis Internasional</span>
+            </div>
+            <!-- [STAT-COUNTRIES] -->
+            <div class="col-6 stat-card border-end" style="border-color:rgba(198,42,136,0.2)!important;">
+              <span class="stat-number" data-target="95">95</span>
+              <span class="stat-label">Negara Peserta</span>
+            </div>
+            <!-- [STAT-YEARS] -->
+            <div class="col-6 stat-card">
+              <span class="stat-number" data-target="12">12</span>
+              <span class="stat-label">Tahun Pengalaman</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       [ARTISTS-SECTION]
+       ============================================================ -->
+  <section id="artists-section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <div class="section-tag mx-auto" style="padding-left:0;"><i class="bi bi-stars"></i> Lineup 2026</div>
+        <h2 class="section-title">ARTIS <span>LEGENDARIS</span></h2>
+        <div class="section-divider mx-auto"></div>
+        <p class="section-desc mx-auto text-center">Artis-artis terbaik dunia hadir satu panggung di Semarang</p>
+      </div>
+      <div class="row g-4">
+
+        <!-- [ARTIST-CARD-JUSTIN-BIEBER] Ubah nama, genre, jadwal di sini -->
+        <div class="col-6 col-md-4 col-lg-3 reveal delay-1">
+          <div class="artist-card">
+            <img class="artist-card-img" src="https://i.pinimg.com/1200x/a9/f8/ce/a9f8ce2de2d267e01031cd0012f2ceb0.jpg" alt="Justin Bieber">
+            <div class="artist-card-overlay">
+              <span class="artist-genre-tag">Pop / R&B</span>
+              <h4 class="artist-name">Justin Bieber</h4>
+              <p class="artist-role">Headliner · Malam 1</p>
+            </div>
+            <div class="artist-social">
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-twitter-x"></i></a>
+              <a href="#"><i class="bi bi-spotify"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- [ARTIST-CARD-BILLIE-EILISH] -->
+        <div class="col-6 col-md-4 col-lg-3 reveal delay-2">
+          <div class="artist-card">
+            <img class="artist-card-img" src="https://i.pinimg.com/736x/60/5b/0d/605b0d1c54a5729a34ae9fbcce33c15b.jpg" alt="Billie Eilish">
+            <div class="artist-card-overlay">
+              <span class="artist-genre-tag">Alt Pop</span>
+              <h4 class="artist-name">Billie Eilish</h4>
+              <p class="artist-role">Headliner · Malam 2</p>
+            </div>
+            <div class="artist-social">
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-twitter-x"></i></a>
+              <a href="#"><i class="bi bi-spotify"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- [ARTIST-CARD-THE-WEEKND] -->
+        <div class="col-6 col-md-4 col-lg-3 reveal delay-3">
+          <div class="artist-card">
+            <img class="artist-card-img" src="https://i.pinimg.com/1200x/6c/66/b8/6c66b82f45c89f3f2c34e3d5a9ad4369.jpg" alt="Bruno Mars">
+            <div class="artist-card-overlay">
+              <span class="artist-genre-tag">Alt pop / Hip-Hop</span>
+              <h4 class="artist-name">Bruno Mars</h4>
+              <p class="artist-role">Headliner · Malam 3</p>
+            </div>
+            <div class="artist-social">
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-twitter-x"></i></a>
+              <a href="#"><i class="bi bi-spotify"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- [ARTIST-CARD-DOJA-CAT] -->
+        <div class="col-6 col-md-4 col-lg-3 reveal delay-4">
+          <div class="artist-card">
+            <img class="artist-card-img" src="https://i.pinimg.com/1200x/05/6a/0d/056a0dc477201a51857556c2423c14bc.jpg" alt="">
+            <div class="artist-card-overlay">
+              <span class="artist-genre-tag">Pop</span>
+              <h4 class="artist-name">Adele</h4>
+              <p class="artist-role">Special Act · Malam 1</p>
+            </div>
+            <div class="artist-social">
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-twitter-x"></i></a>
+              <a href="#"><i class="bi bi-spotify"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- [ARTIST-CARD-ED-SHEERAN] -->
+        <div class="col-6 col-md-4 col-lg-3 reveal delay-1">
+          <div class="artist-card">
+            <img class="artist-card-img" src="https://i.pinimg.com/736x/53/84/12/538412a1b549422781e6d25e736a6e59.jpg" alt="Ed Sheeran">
+            <div class="artist-card-overlay">
+              <span class="artist-genre-tag">Pop / Acoustic</span>
+              <h4 class="artist-name">Jaehyun</h4>
+              <p class="artist-role">Special Act · Malam 2 with Tiara R </p>
+            </div>
+            <div class="artist-social">
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-twitter-x"></i></a>
+              <a href="#"><i class="bi bi-spotify"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- [ARTIST-CARD-COLDPLAY] -->
+        <div class="col-6 col-md-4 col-lg-3 reveal delay-2">
+          <div class="artist-card">
+            <img class="artist-card-img" src="https://i.pinimg.com/736x/9f/d9/fc/9fd9fc32972efacf28450b8f6e31f755.jpg" alt="Coldplay">
+            <div class="artist-card-overlay">
+              <span class="artist-genre-tag">Pop</span>
+              <h4 class="artist-name">NIKI</h4>
+              <p class="artist-role">Special Act · Malam 3</p>
+            </div>
+            <div class="artist-social">
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-twitter-x"></i></a>
+              <a href="#"><i class="bi bi-spotify"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- [ARTIST-CARD-TRAVIS-SCOTT] -->
+        <div class="col-6 col-md-4 col-lg-3 reveal delay-3">
+          <div class="artist-card">
+            <img class="artist-card-img" src="https://i.pinimg.com/736x/1f/e4/e9/1fe4e95cb2ad4a83bb459289b364121e.jpg" alt="">
+            <div class="artist-card-overlay">
+              <span class="artist-genre-tag">Pop</span>
+              <h4 class="artist-name">Nadin Amizah</h4>
+              <p class="artist-role">Supporting Act</p>
+            </div>
+            <div class="artist-social">
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-twitter-x"></i></a>
+              <a href="#"><i class="bi bi-spotify"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- [ARTIST-CARD-ARIANA-GRANDE] -->
+        <div class="col-6 col-md-4 col-lg-3 reveal delay-4">
+          <div class="artist-card">
+            <img class="artist-card-img" src="https://i.pinimg.com/736x/73/a0/80/73a0802b576b67058657b3d10906b464.jpg">
+            <div class="artist-card-overlay">
+              <span class="artist-genre-tag">Pop / Dance</span>
+              <h4 class="artist-name">Ariana Grande</h4>
+              <p class="artist-role">Supporting Act</p>
+            </div>
+            <div class="artist-social">
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-twitter-x"></i></a>
+              <a href="#"><i class="bi bi-spotify"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="text-center mt-5 reveal">
+        <a href="#" class="btn-outline-custom"><i class="bi bi-people-fill"></i> Lihat Semua Artis</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       [PROGRAM-SECTION]
+       ============================================================ -->
+  <section id="program-section">
+    <span class="deco-note" style="top:10%;left:5%;font-size:4rem;animation-duration:8s;">♪</span>
+    <span class="deco-note" style="top:50%;right:8%;animation-duration:12s;animation-delay:3s;"><i class="bi bi-music-note-beamed"></i></span>
+    <span class="deco-note" style="top:80%;left:15%;animation-duration:10s;animation-delay:6s;"><i class="bi bi-music-note"></i></span>
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <div class="section-tag mx-auto" style="padding-left:0;"><i class="bi bi-music-note-beamed"></i> Jadwal</div>
+        <h2 class="section-title">PROGRAM <span>ACARA</span></h2>
+        <div class="section-divider mx-auto"></div>
+        <p class="section-desc mx-auto text-center">Rangkaian pertunjukan epik selama 3 hari yang tidak akan kamu lupakan seumur hidup</p>
+      </div>
+      <div class="row g-4">
+
+        <!-- [PROGRAM-CARD-1] Ubah waktu, judul, artis, deskripsi -->
+        <div class="col-md-6 col-lg-3 reveal delay-1">
+          <div class="program-card" id="program-card-1">
+            <p class="program-time"><i class="bi bi-clock me-1"></i>12:00 PM – 14:00 PM</p>
+            <div class="program-icon"><i class="bi bi-cloud-sun-fill text-warning"></i></div>
+            <h4 class="program-title">LOOK AT THE CLOUDS</h4>
+            <p class="program-artist">Justin Bieber</p>
+            <p class="program-desc">Pembukaan spektakuler dengan set akustik penuh emosi dari sang bintang pop dunia.</p>
+            <a href="#" class="btn-read-more">Read More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- [PROGRAM-CARD-2] -->
+        <div class="col-md-6 col-lg-3 reveal delay-2">
+          <div class="program-card" id="program-card-2">
+            <p class="program-time"><i class="bi bi-clock me-1"></i>15:00 PM – 17:00 PM</p>
+            <div class="program-icon"><i class="bi bi-heart-fill" style="color:#ff3c8e;"></i></div>
+            <h4 class="program-title">IN LOVE WITH LIFE</h4>
+            <p class="program-artist">Billie Eilish</p>
+            <p class="program-desc">Pertunjukan intimate dengan lighting dramatis dan vokal yang membelah jiwa penonton.</p>
+            <a href="#" class="btn-read-more">Read More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- [PROGRAM-CARD-3] -->
+        <div class="col-md-6 col-lg-3 reveal delay-3">
+          <div class="program-card" id="program-card-3">
+            <p class="program-time"><i class="bi bi-clock me-1"></i>18:00 PM – 20:00 PM</p>
+            <div class="program-icon"><i class="bi bi-stars" style="color:#ffd700;"></i></div>
+            <h4 class="program-title">STARRY NIGHT SHOW</h4>
+            <p class="program-artist">The Weeknd</p>
+            <p class="program-desc">Set malam yang memukau dengan produksi visual luar biasa dan suara bass yang mengguncang.</p>
+            <a href="#" class="btn-read-more">Read More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- [PROGRAM-CARD-4] -->
+        <div class="col-md-6 col-lg-3 reveal delay-4">
+          <div class="program-card" id="program-card-4">
+            <p class="program-time"><i class="bi bi-clock me-1"></i>21:00 PM – 23:30 PM</p>
+            <div class="program-icon"><i class="bi bi-lightning-charge-fill" style="color:var(--accent);"></i></div>
+            <h4 class="program-title">MAJOR LAZER FEAT</h4>
+            <p class="program-artist">Coldplay & Doja Cat</p>
+            <p class="program-desc">Kolaborasi dua raksasa musik dalam satu panggung yang dahsyat tak terlupakan!</p>
+            <a href="#" class="btn-read-more">Read More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- [PROGRAM-CARD-5] -->
+        <div class="col-md-6 col-lg-3 reveal delay-1">
+          <div class="program-card" id="program-card-5">
+            <p class="program-time"><i class="bi bi-clock me-1"></i>13:00 PM – 15:00 PM</p>
+            <div class="program-icon"><i class="bi bi-music-note-list" style="color:#b24bf3;"></i></div>
+            <h4 class="program-title">ACOUSTIC DREAMS</h4>
+            <p class="program-artist">Ed Sheeran</p>
+            <p class="program-desc">Ed Sheeran hadir sendirian dengan gitar dan looper-nya, menciptakan keajaiban musik real-time.</p>
+            <a href="#" class="btn-read-more">Read More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- [PROGRAM-CARD-6] -->
+        <div class="col-md-6 col-lg-3 reveal delay-2">
+          <div class="program-card" id="program-card-6">
+            <p class="program-time"><i class="bi bi-clock me-1"></i>16:00 PM – 18:00 PM</p>
+            <div class="program-icon"><i class="bi bi-fire" style="color:#ff6b35;"></i></div>
+            <h4 class="program-title">FIRE & TRAP</h4>
+            <p class="program-artist">Travis Scott</p>
+            <p class="program-desc">Energi liar tak terbendung dari Travis Scott dengan pyrotechnic dan crowd yang menggila.</p>
+            <a href="#" class="btn-read-more">Read More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- [PROGRAM-CARD-7] -->
+        <div class="col-md-6 col-lg-3 reveal delay-3">
+          <div class="program-card" id="program-card-7">
+            <p class="program-time"><i class="bi bi-clock me-1"></i>17:00 PM – 19:00 PM</p>
+            <div class="program-icon"><i class="bi bi-balloon-fill" style="color:#ff3c8e;"></i></div>
+            <h4 class="program-title">THANK U NEXT</h4>
+            <p class="program-artist">Ariana Grande</p>
+            <p class="program-desc">Show penuh warna dengan koreografi memukau dan vokal cristal yang menjangkau langit.</p>
+            <a href="#" class="btn-read-more">Read More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- [PROGRAM-CARD-8] -->
+        <div class="col-md-6 col-lg-3 reveal delay-4">
+          <div class="program-card" id="program-card-8">
+            <p class="program-time"><i class="bi bi-clock me-1"></i>21:00 PM – 00:00 AM</p>
+            <div class="program-icon"><i class="bi bi-gem" style="color:var(--gold);"></i></div>
+            <h4 class="program-title">GRAND FINALE</h4>
+            <p class="program-artist">All Artists</p>
+            <p class="program-desc">Puncak festival! Semua artis naik panggung bersama dalam penutupan yang akan melegenda.</p>
+            <a href="#" class="btn-read-more">Read More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       [VIDEO-SECTION]
+       ============================================================ -->
+  <section id="video-section">
+    <div class="video-bg"></div>
+    <div class="video-content">
+      <!-- [VIDEO-TITLE] Ubah judul video -->
+      <h2 class="video-title">VIDEO FROM THE<br>FESTIVAL 2025</h2>
+      <!-- [VIDEO-SUBTITLE] -->
+      <p class="video-subtitle">Penampilan Grup Musik Legendaris</p>
+      <!-- [VIDEO-PLAY-BTN] Ubah href ke link YouTube -->
+      <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="video-play-btn" rel="noopener">
+        <i class="bi bi-play-fill ms-1"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       [TICKETS-SECTION]
+       ============================================================ -->
+  <section id="tickets-section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <div class="section-tag mx-auto" style="padding-left:0;"><i class="bi bi-ticket-perforated-fill"></i> Tiket</div>
+        <h2 class="section-title">PILIH <span>TIKETMU</span></h2>
+        <div class="section-divider mx-auto"></div>
+        <p class="section-desc mx-auto text-center">Pilih paket yang paling cocok dan jadilah bagian dari sejarah musik dunia</p>
+      </div>
+      <div class="row g-4 align-items-start justify-content-center">
+
+        <!-- [TICKET-CARD-STANDARD] -->
+        <div class="col-md-6 col-lg-4 reveal delay-1">
+          <div class="ticket-card" id="ticket-card-standard">
+            <div class="ticket-card-inner">
+              <div class="ticket-header">
+                <p class="ticket-tier">Standard</p>
+                <!-- [TICKET-NAME-STANDARD] Ubah nama tiket -->
+                <h3 class="ticket-name">STANDART PASS</h3>
+              </div>
+              <div class="ticket-price-area">
+                <!-- [TICKET-PRICE-STANDARD] Ubah harga -->
+                <div class="ticket-price"><span class="ticket-currency">Rp</span>800<small style="font-size:1.2rem;">K</small></div>
+                <p class="ticket-period">Per orang · Semua 3 hari</p>
+              </div>
+              <div class="ticket-notch"><div class="ticket-notch-line"></div></div>
+              <!-- [TICKET-FEATURES-STANDARD] Ubah daftar fasilitas -->
+              <ul class="ticket-features">
+                <li><i class="bi bi-check-circle-fill"></i> Akses 3 Hari Festival</li>
+                <li><i class="bi bi-check-circle-fill"></i> Area Penonton Umum</li>
+                <li><i class="bi bi-check-circle-fill"></i> 1x Snack Gratis per Hari</li>
+                <li><i class="bi bi-check-circle-fill"></i> Festival Merchandise Bag</li>
+                <li class="disabled"><i class="bi bi-x-circle"></i> Akses Backstage</li>
+                <li class="disabled"><i class="bi bi-x-circle"></i> Meet & Greet</li>
+              </ul>
+              <div class="ticket-footer">
+                <!-- [TICKET-BUY-BTN-STANDARD] -->
+                <button class="btn-buy-ticket" onclick="openTicketModal('Standard Pass','Rp 800.000')">
+                  <i class="bi bi-cart-plus me-2"></i>GET TICKETS
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- [TICKET-CARD-DANCE] Featured -->
+        <div class="col-md-6 col-lg-4 reveal delay-2">
+          <div class="ticket-card featured" id="ticket-card-dance">
+            <div class="ticket-card-inner">
+              <div class="ticket-header">
+                <!-- [TICKET-BADGE-POPULAR] -->
+                <div class="ticket-badge"><i class="bi bi-star-fill"></i> Paling Laris</div>
+                <p class="ticket-tier">Premium</p>
+                <h3 class="ticket-name">DANCE FLOOR</h3>
+              </div>
+              <div class="ticket-price-area">
+                <!-- [TICKET-PRICE-DANCE] Ubah harga -->
+                <div class="ticket-price"><span class="ticket-currency">Rp</span>1,2<small style="font-size:1.2rem;">JT</small></div>
+                <p class="ticket-period">Per orang · Semua 3 hari</p>
+              </div>
+              <div class="ticket-notch"><div class="ticket-notch-line"></div></div>
+              <!-- [TICKET-FEATURES-DANCE] -->
+              <ul class="ticket-features">
+                <li><i class="bi bi-check-circle-fill"></i> Akses 3 Hari Festival</li>
+                <li><i class="bi bi-check-circle-fill"></i> Area Dance Floor Eksklusif</li>
+                <li><i class="bi bi-check-circle-fill"></i> 3x Meal Voucher per Hari</li>
+                <li><i class="bi bi-check-circle-fill"></i> Festival Merchandise Premium</li>
+                <li><i class="bi bi-check-circle-fill"></i> Akses Lounge Artist</li>
+                <li class="disabled"><i class="bi bi-x-circle"></i> Meet & Greet</li>
+              </ul>
+              <div class="ticket-footer">
+                <!-- [TICKET-BUY-BTN-DANCE] -->
+                <button class="btn-buy-ticket" onclick="openTicketModal('Dance Floor','Rp 1.200.000')">
+                  <i class="bi bi-cart-plus me-2"></i>GET TICKETS
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- [TICKET-CARD-VIP] -->
+        <div class="col-md-6 col-lg-4 reveal delay-3">
+          <div class="ticket-card" id="ticket-card-vip">
+            <div class="ticket-card-inner">
+              <div class="ticket-header">
+                <p class="ticket-tier">Eksklusif</p>
+                <h3 class="ticket-name">VIP PLUS</h3>
+              </div>
+              <div class="ticket-price-area">
+                <!-- [TICKET-PRICE-VIP] Ubah harga -->
+                <div class="ticket-price"><span class="ticket-currency">Rp</span>2,5<small style="font-size:1.2rem;">JT</small></div>
+                <p class="ticket-period">Per orang · Semua 3 hari</p>
+              </div>
+              <div class="ticket-notch"><div class="ticket-notch-line"></div></div>
+              <!-- [TICKET-FEATURES-VIP] -->
+              <ul class="ticket-features">
+                <li><i class="bi bi-check-circle-fill"></i> Akses 3 Hari Festival</li>
+                <li><i class="bi bi-check-circle-fill"></i> Area VIP Eksklusif + Kursi</li>
+                <li><i class="bi bi-check-circle-fill"></i> All-Inclusive Food & Drinks</li>
+                <li><i class="bi bi-check-circle-fill"></i> Festival Merch Box Lengkap</li>
+                <li><i class="bi bi-check-circle-fill"></i> Akses Backstage</li>
+                <li><i class="bi bi-check-circle-fill"></i> Meet & Greet 2 Artis</li>
+              </ul>
+              <div class="ticket-footer">
+                <!-- [TICKET-BUY-BTN-VIP] -->
+                <button class="btn-buy-ticket" onclick="openTicketModal('VIP Plus','Rp 2.500.000')">
+                  <i class="bi bi-cart-plus me-2"></i>GET TICKETS
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       [MODAL-REGISTRATION] Form Pembelian Tiket
+       ============================================================ -->
+  <div class="modal fade" id="ticketModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">
+            <i class="bi bi-ticket-perforated-fill me-2" style="color:var(--accent);"></i>
+            Pembelian Tiket — <span id="modal-ticket-type">Standard Pass</span>
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <!-- [MODAL-TICKET-SUMMARY] -->
+          <div class="p-3 mb-4 rounded-3" style="background:rgba(198,42,136,0.1);border:1px solid rgba(198,42,136,0.25);">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <p class="mb-1" style="font-size:0.75rem;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;">Tiket Dipilih</p>
+                <strong id="modal-ticket-name" style="font-family:var(--font-display);font-size:1.1rem;">Standard Pass</strong>
+              </div>
+              <div class="text-end">
+                <p class="mb-1" style="font-size:0.75rem;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;">Total</p>
+                <strong id="modal-ticket-price" style="font-family:var(--font-display);font-size:1.1rem;color:var(--accent);">Rp 800.000</strong>
+              </div>
+            </div>
+          </div>
+          <div class="row g-3">
+            <!-- [FORM-FULLNAME] -->
+            <div class="col-md-6 form-group-custom">
+              <label for="input-fullname">Nama Lengkap *</label>
+              <input type="text" id="input-fullname" class="form-control-custom" placeholder="Masukkan nama lengkap">
+            </div>
+            <!-- [FORM-EMAIL] -->
+            <div class="col-md-6 form-group-custom">
+              <label for="input-email">Email *</label>
+              <input type="email" id="input-email" class="form-control-custom" placeholder="email@contoh.com">
+            </div>
+            <!-- [FORM-PHONE] -->
+            <div class="col-md-6 form-group-custom">
+              <label for="input-phone">Nomor Telepon *</label>
+              <input type="tel" id="input-phone" class="form-control-custom" placeholder="+62 8xx xxxx xxxx">
+            </div>
+            <!-- [FORM-QTY] -->
+            <div class="col-md-6 form-group-custom">
+              <label for="input-qty">Jumlah Tiket *</label>
+              <select id="input-qty" class="form-control-custom form-select-custom" onchange="updateTotal()">
+                <option value="1">1 Tiket</option>
+                <option value="2">2 Tiket</option>
+                <option value="3">3 Tiket</option>
+                <option value="4">4 Tiket</option>
+                <option value="5">5 Tiket</option>
+              </select>
+            </div>
+            <!-- [FORM-ID] -->
+            <div class="col-md-6 form-group-custom">
+              <label for="input-id">Nomor KTP / Paspor *</label>
+              <input type="text" id="input-id" class="form-control-custom" placeholder="Masukkan nomor identitas">
+            </div>
+            <!-- [FORM-PAYMENT] -->
+            <div class="col-md-6 form-group-custom">
+              <label for="input-payment">Metode Pembayaran *</label>
+              <select id="input-payment" class="form-control-custom form-select-custom">
+                <option value="">Pilih Metode Pembayaran</option>
+                <option value="transfer">Transfer Bank</option>
+                <option value="cc">Kartu Kredit / Debit</option>
+                <option value="gopay">GoPay</option>
+                <option value="ovo">OVO</option>
+                <option value="dana">DANA</option>
+                <option value="qris">QRIS</option>
+              </select>
+            </div>
+            <!-- [FORM-NOTES] -->
+            <div class="col-12 form-group-custom">
+              <label for="input-notes">Catatan (Opsional)</label>
+              <textarea id="input-notes" class="form-control-custom" rows="3" placeholder="Kebutuhan khusus, permintaan seat, dll..." style="resize:none;"></textarea>
+            </div>
+            <!-- [FORM-TERMS] -->
+            <div class="col-12">
+              <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;">
+                <input type="checkbox" id="input-terms" style="width:16px;height:16px;margin-top:3px;accent-color:var(--primary);flex-shrink:0;">
+                <span style="font-size:0.85rem;color:var(--text-muted);">
+                  Saya menyetujui <a href="#" style="color:var(--accent);">Syarat & Ketentuan</a> dan <a href="#" style="color:var(--accent);">Kebijakan Privasi</a> SoundWave Festival 2026
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <!-- [MODAL-FOOTER] -->
+        <div class="modal-footer" style="border-top:1px solid rgba(255,255,255,0.08);padding:20px 28px;">
+          <button type="button" class="btn-outline-custom" data-bs-dismiss="modal">Batal</button>
+          <!-- [MODAL-CONFIRM-BTN] -->
+          <button type="button" class="btn-primary-custom" onclick="confirmPurchase()">
+            <i class="bi bi-bag-check-fill"></i> Konfirmasi Pembelian
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       [SPONSORS-SECTION]
+       ============================================================ -->
+  <section id="sponsors-section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <div class="section-tag mx-auto" style="padding-left:0;"><i class="bi bi-heart-fill"></i> Partner</div>
+        <h2 class="section-title">SPONSOR <span>KAMI</span></h2>
+        <div class="section-divider mx-auto"></div>
+      </div>
+      <div class="row g-3 align-items-center">
+        <!-- [SPONSOR-LOGO-1] Ubah nama sponsor -->
+        <div class="col-6 col-md-4 col-lg-2 reveal delay-1"><div class="sponsor-logo"><span class="sponsor-logo-text" style="color:var(--primary);"><i class="bi bi-recycle"></i> SONY</span></div></div>
+        <!-- [SPONSOR-LOGO-2] -->
+        <div class="col-6 col-md-4 col-lg-2 reveal delay-2"><div class="sponsor-logo"><span class="sponsor-logo-text"><i class="bi bi-music-note-beamed"></i> SPOTIFY</span></div></div>
+        <!-- [SPONSOR-LOGO-3] -->
+        <div class="col-6 col-md-4 col-lg-2 reveal delay-3"><div class="sponsor-logo"><span class="sponsor-logo-text" style="color:#ffd700;"><i class="bi bi-heart-fill"></i> YAMAHA</span></div></div>
+        <!-- [SPONSOR-LOGO-4] -->
+        <div class="col-6 col-md-4 col-lg-2 reveal delay-4"><div class="sponsor-logo"><span class="sponsor-logo-text" style="color:#ff6b35;"><i class="bi bi-0-circle-fill"></i> BEATS</span></div></div>
+        <!-- [SPONSOR-LOGO-5] -->
+        <div class="col-6 col-md-4 col-lg-2 reveal delay-1"><div class="sponsor-logo"><span class="sponsor-logo-text" style="color:#4af;"><i class="bi bi-triangle-fill"></i> SAMSUNG</span></div></div>
+        <!-- [SPONSOR-LOGO-6] -->
+        <div class="col-6 col-md-4 col-lg-2 reveal delay-2"><div class="sponsor-logo"><span class="sponsor-logo-text" style="color:#6c3fc5;"><i class="bi bi-sign-intersection-y-fill"></i> GOPAY</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       [CONTACT-SECTION]
+       ============================================================ -->
+  <section id="contact-section">
+    <div class="container">
+      <div class="row g-5">
+        <!-- Info Kontak -->
+        <div class="col-lg-5 reveal-left">
+          <div class="section-tag"><i class="bi bi-telephone-fill"></i> Hubungi Kami</div>
+          <h2 class="section-title mt-2">MARI <span>TERHUBUNG</span></h2>
+          <div class="section-divider"></div>
+          <p class="section-desc mb-5">Punya pertanyaan tentang festival atau tiket? Tim kami siap membantu 24/7.</p>
+          <!-- [CONTACT-INFO-ADDRESS] Ubah alamat -->
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <div>
+              <p class="contact-info-label">Alamat Venue</p>
+              <p class="contact-info-value">Jalan Letjen Suprapto, Tanjung Mas, Kecamatan Semarang Utara,<br>Kota Semarang, Indonesia</p>
+            </div>
+          </div>
+          <!-- [CONTACT-INFO-PHONE] Ubah nomor telepon -->
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div>
+              <p class="contact-info-label">Telepon</p>
+              <p class="contact-info-value">+62 21 5750 8888</p>
+            </div>
+          </div>
+          <!-- [CONTACT-INFO-EMAIL] Ubah email -->
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+            <div>
+              <p class="contact-info-label">Email</p>
+              <p class="contact-info-value">hello@soundwavefest.id</p>
+            </div>
+          </div>
+          <!-- [CONTACT-INFO-HOURS] Ubah jam layanan -->
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="bi bi-clock-history"></i></div>
+            <div>
+              <p class="contact-info-label">Jam Layanan</p>
+              <p class="contact-info-value">Senin – Jumat: 09:00 – 18:00 WIB</p>
+            </div>
+          </div>
+        </div>
+        <!-- Form Kontak -->
+        <div class="col-lg-7 reveal-right">
+          <div class="info-card" style="padding:40px;">
+            <h3 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:8px;">Kirim Pesan</h3>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:28px;">Isi form di bawah, kami akan membalas dalam 24 jam.</p>
+            <div class="row g-3">
+              <!-- [CONTACT-FORM-NAME] -->
+              <div class="col-md-6 form-group-custom">
+                <label for="contact-name">Nama Lengkap</label>
+                <input type="text" id="contact-name" class="form-control-custom" placeholder="Nama kamu">
+              </div>
+              <!-- [CONTACT-FORM-EMAIL] -->
+              <div class="col-md-6 form-group-custom">
+                <label for="contact-email">Email</label>
+                <input type="email" id="contact-email" class="form-control-custom" placeholder="email@kamu.com">
+              </div>
+              <!-- [CONTACT-FORM-SUBJECT] -->
+              <div class="col-12 form-group-custom">
+                <label for="contact-subject">Subjek</label>
+                <select id="contact-subject" class="form-control-custom form-select-custom">
+                  <option value="">Pilih Topik</option>
+                  <option value="tiket">Pertanyaan Tiket</option>
+                  <option value="artis">Info Artis</option>
+                  <option value="sponsor">Sponsor / Kerjasama</option>
+                  <option value="media">Media & Press</option>
+                  <option value="lain">Lainnya</option>
+                </select>
+              </div>
+              <!-- [CONTACT-FORM-MESSAGE] -->
+              <div class="col-12 form-group-custom">
+                <label for="contact-message">Pesan</label>
+                <textarea id="contact-message" class="form-control-custom" rows="5" placeholder="Tuliskan pesanmu di sini..." style="resize:none;"></textarea>
+              </div>
+              <div class="col-12">
+                <!-- [CONTACT-SEND-BTN] -->
+                <button class="btn-primary-custom" onclick="sendMessage()">
+                  <i class="bi bi-send-fill"></i> Kirim Pesan
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       [NEWSLETTER-SECTION]
+       ============================================================ -->
+  <section id="newsletter-section">
+    <div class="container" style="position:relative;z-index:1;">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <!-- [NEWSLETTER-TITLE] -->
+          <h2 class="newsletter-title">SUBSCRIBE TO NEWSLETTER</h2>
+          <p class="newsletter-desc">Dapatkan info terbaru artis, jadwal, & penawaran tiket eksklusif langsung di email-mu!</p>
+        </div>
+        <div class="col-lg-6 d-flex justify-content-lg-end">
+          <!-- [NEWSLETTER-FORM] -->
+          <div class="newsletter-form">
+            <input type="email" class="newsletter-input" id="newsletter-email" placeholder="Masukkan email-mu...">
+            <button class="btn-newsletter" onclick="subscribeNewsletter()">
+              <i class="bi bi-send me-1"></i> SUBSCRIBE
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       [MAIN-FOOTER]
+       ============================================================ -->
+  <footer id="main-footer">
+    <div class="container">
+      <div class="row g-5">
+        <!-- [FOOTER-BRAND-COL] -->
+        <div class="col-lg-4">
+          <div class="footer-brand">SOUND<span>WAVE</span></div>
+          <!-- [FOOTER-TAGLINE] Ubah tagline -->
+          <p class="footer-desc">Festival musik legendaris yang menghadirkan artis-artis terbaik dunia ke panggung Jakarta. Rayakan musik, rayakan kehidupan.</p>
+          <!-- [FOOTER-SOCIAL] -->
+          <div class="footer-social mt-4">
+            <a href="#" class="footer-social-link"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="footer-social-link"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="footer-social-link"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="footer-social-link"><i class="bi bi-youtube"></i></a>
+            <a href="#" class="footer-social-link"><i class="bi bi-tiktok"></i></a>
+            <a href="#" class="footer-social-link"><i class="bi bi-spotify"></i></a>
+          </div>
+        </div>
+        <!-- [FOOTER-LINKS-COL-1] -->
+        <div class="col-6 col-md-4 col-lg-2">
+          <h5 class="footer-heading">Menu</h5>
+          <ul class="footer-links">
+            <li><a href="#about-section"><i class="bi bi-chevron-right"></i> About</a></li>
+            <li><a href="#artists-section"><i class="bi bi-chevron-right"></i> Artists</a></li>
+            <li><a href="#program-section"><i class="bi bi-chevron-right"></i> Program</a></li>
+            <li><a href="#tickets-section"><i class="bi bi-chevron-right"></i> Tickets</a></li>
+            <li><a href="#sponsors-section"><i class="bi bi-chevron-right"></i> Sponsors</a></li>
+          </ul>
+        </div>
+        <!-- [FOOTER-LINKS-COL-2] -->
+        <div class="col-6 col-md-4 col-lg-2">
+          <h5 class="footer-heading">Info</h5>
+          <ul class="footer-links">
+            <li><a href="#"><i class="bi bi-chevron-right"></i> FAQ</a></li>
+            <li><a href="#"><i class="bi bi-chevron-right"></i> Kebijakan Privasi</a></li>
+            <li><a href="#"><i class="bi bi-chevron-right"></i> Syarat & Ketentuan</a></li>
+            <li><a href="#"><i class="bi bi-chevron-right"></i> Refund Policy</a></li>
+            <li><a href="#contact-section"><i class="bi bi-chevron-right"></i> Kontak</a></li>
+          </ul>
+        </div>
+        <!-- [FOOTER-CONTACT-COL] -->
+        <div class="col-md-4 col-lg-4">
+          <h5 class="footer-heading">Kontak Cepat</h5>
+          <div class="contact-info-item mb-3">
+            <div class="contact-icon" style="width:36px;height:36px;font-size:0.9rem;"><i class="bi bi-geo-alt-fill"></i></div>
+            <p style="color:var(--text-muted);font-size:0.85rem;margin:0;">Kota Lama, Semarang Utara</p>
+          </div>
+          <div class="contact-info-item mb-3">
+            <div class="contact-icon" style="width:36px;height:36px;font-size:0.9rem;"><i class="bi bi-telephone-fill"></i></div>
+            <p style="color:var(--text-muted);font-size:0.85rem;margin:0;">+62 21 5750 8888</p>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon" style="width:36px;height:36px;font-size:0.9rem;"><i class="bi bi-envelope-fill"></i></div>
+            <p style="color:var(--text-muted);font-size:0.85rem;margin:0;">hello@soundwavefest.id</p>
+          </div>
+        </div>
+      </div>
+      <!-- [FOOTER-BOTTOM] -->
+      <div class="footer-bottom">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+          <p class="footer-copyright mb-0">&copy; 2026 <span>SoundWave Festival</span>. All rights reserved.</p>
+          <p class="footer-copyright mb-0">Made with <span><i class="bi bi-heart-fill"></i></span> in Semarang, Indonesia</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- [TOAST-NOTIFICATION] -->
+  <div class="toast-custom" id="toast-notif">
+    <span class="toast-icon" id="toast-icon"><i class="bi bi-telephone-fill"></i></span>
+    <div>
+      <strong id="toast-title" style="display:block;margin-bottom:2px;">Sukses!</strong>
+      <span id="toast-msg" style="color:var(--text-muted);font-size:0.85rem;">Terima kasih!</span>
+    </div>
+  </div>
+
+  <!-- Back To Top -->
+  <a href="#hero-section" id="back-to-top"
+     style="position:fixed;bottom:30px;left:30px;width:44px;height:44px;
+            background:var(--gradient-button);color:#fff;border-radius:50%;
+            display:flex;align-items:center;justify-content:center;
+            font-size:1.1rem;text-decoration:none;z-index:999;
+            opacity:0;transform:translateY(20px);transition:all 0.3s ease;
+            box-shadow:0 4px 20px var(--accent-glow);">
+    <i class="bi bi-arrow-up"></i>
+  </a>
+
+  <!-- BOOTSTRAP JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // [JS-CURSOR-GLOW]
+    const cursorGlow = document.getElementById('cursor-glow');
+    document.addEventListener('mousemove', (e) => {
+      cursorGlow.style.left = e.clientX + 'px';
+      cursorGlow.style.top  = e.clientY + 'px';
+    });
+
+    // [JS-NAVBAR-SCROLL]
+    const navbar   = document.getElementById('main-navbar');
+    const backToTop = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+        backToTop.style.opacity   = '1';
+        backToTop.style.transform = 'translateY(0)';
+      } else {
+        navbar.classList.remove('scrolled');
+        backToTop.style.opacity   = '0';
+        backToTop.style.transform = 'translateY(20px)';
+      }
+    });
+
+    // [JS-COUNTDOWN] — Ubah tanggal festival di sini
+    const festivalDate = new Date('2026-09-12T10:00:00');
+    function updateCountdown() {
+      const diff = festivalDate - new Date();
+      if (diff <= 0) return;
+      document.getElementById('cd-days').textContent    = String(Math.floor(diff/86400000)).padStart(2,'0');
+      document.getElementById('cd-hours').textContent   = String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+      document.getElementById('cd-minutes').textContent = String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+      document.getElementById('cd-seconds').textContent = String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // [JS-PARTICLES]
+    const particleContainer = document.getElementById('hero-particles');
+    const colors = ['#c62a88','#6c3fc5','#ff3c8e','#b24bf3','#ffffff'];
+    for (let i = 0; i < 40; i++) {
+      const p    = document.createElement('div');
+      p.className = 'particle';
+      const size  = Math.random() * 6 + 2;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;background:${color};animation-duration:${Math.random()*12+8}s;animation-delay:${Math.random()*15}s;box-shadow:0 0 ${size*2}px ${color};`;
+      particleContainer.appendChild(p);
+    }
+
+    // [JS-REVEAL]
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => revealObs.observe(el));
+
+    // [JS-TOAST]
+    function showToast(icon, title, msg, duration = 3500) {
+      const toast = document.getElementById('toast-notif');
+      document.getElementById('toast-icon').textContent  = icon;
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent   = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), duration);
+    }
+
+    // [JS-TICKET-MODAL]
+    let currentTicketPrice = 800000;
+    let currentTicketName  = 'Standard Pass';
+    const priceMap = { 'Standard Pass': 800000, 'Dance Floor': 1200000, 'VIP Plus': 2500000 };
+    function openTicketModal(name, price) {
+      currentTicketName  = name;
+      currentTicketPrice = priceMap[name] || 800000;
+      document.getElementById('ticketModalLabel').querySelector('span').textContent = name;
+      document.getElementById('modal-ticket-name').textContent  = name;
+      document.getElementById('modal-ticket-price').textContent = price;
+      document.getElementById('input-qty').value = '1';
+      new bootstrap.Modal(document.getElementById('ticketModal')).show();
+    }
+
+    // [JS-UPDATE-TOTAL]
+    function updateTotal() {
+      const qty   = parseInt(document.getElementById('input-qty').value);
+      const total = currentTicketPrice * qty;
+      document.getElementById('modal-ticket-price').textContent = 'Rp ' + total.toLocaleString('id-ID');
+    }
+
+    // [JS-CONFIRM-PURCHASE]
+    function confirmPurchase() {
+      const name    = document.getElementById('input-fullname').value.trim();
+      const email   = document.getElementById('input-email').value.trim();
+      const terms   = document.getElementById('input-terms').checked;
+      const payment = document.getElementById('input-payment').value;
+      if (!name || !email) { showToast('⚠️','Data Tidak Lengkap','Nama dan email wajib diisi!'); return; }
+      if (!payment)        { showToast('⚠️','Pilih Pembayaran','Silakan pilih metode pembayaran!'); return; }
+      if (!terms)          { showToast('⚠️','Setujui Ketentuan','Kamu harus menyetujui syarat & ketentuan!'); return; }
+      bootstrap.Modal.getInstance(document.getElementById('ticketModal')).hide();
+      showToast('🎉','Pemesanan Berhasil!',`Tiket ${currentTicketName} untuk ${name} sedang diproses!`, 5000);
+    }
+
+    // [JS-SEND-MESSAGE]
+    function sendMessage() {
+      const name    = document.getElementById('contact-name').value.trim();
+      const email   = document.getElementById('contact-email').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+      if (!name || !email || !message) { showToast('⚠️','Lengkapi Form','Nama, email, dan pesan wajib diisi!'); return; }
+      document.getElementById('contact-name').value = '';
+      document.getElementById('contact-email').value = '';
+      document.getElementById('contact-subject').value = '';
+      document.getElementById('contact-message').value = '';
+      showToast('📨','Pesan Terkirim!','Terima kasih! Kami akan membalas dalam 24 jam.', 4000);
+    }
+
+    // [JS-NEWSLETTER]
+    function subscribeNewsletter() {
+      const email = document.getElementById('newsletter-email').value.trim();
+      if (!email || !email.includes('@')) { showToast('⚠️','Email Tidak Valid','Masukkan alamat email yang benar!'); return; }
+      document.getElementById('newsletter-email').value = '';
+      showToast('🎊','Berhasil Subscribe!','Kamu akan mendapat info festival terbaru!', 4000);
+    }
+
+    // [JS-COUNTER]
+    const statObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const target = parseInt(e.target.dataset.target);
+          let count = 0;
+          const step = Math.ceil(target / 60);
+          const timer = setInterval(() => {
+            count += step;
+            if (count >= target) { count = target; clearInterval(timer); }
+            e.target.textContent = count;
+          }, 25);
+          statObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.stat-number[data-target]').forEach(el => statObs.observe(el));
+
+    // [JS-ACTIVE-NAV]
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link-custom');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => { if (window.scrollY >= sec.offsetTop - 120) current = sec.id; });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
